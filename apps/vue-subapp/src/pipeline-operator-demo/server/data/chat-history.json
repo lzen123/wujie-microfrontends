@@ -19,5 +19,18 @@
         "content": "Hi! What can I help you with?"
       }
     ]
+  },
+  "user_7szcml7h": {
+    "sessionId": "602ae77e-deec-4fdc-a4e2-74708ab30d88",
+    "messages": [
+      {
+        "role": "user",
+        "content": "hi"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi! I'm ready to help with your wujie-microfrontends workspace.\n\nI can see you've got some uncommitted changes on `main` (vue-subapp files, pnpm configs, and a pipeline-operator demo). What would you like to work on?"
+      }
+    ]
   }
 }

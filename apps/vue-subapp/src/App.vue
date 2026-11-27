@@ -1,5 +1,6 @@
 <template>
-  <div class="vue-sub-root">
+  <PipelineOperatorDemo />
+  <!-- <div class="vue-sub-root">
     <div class="vue-sub-title">数据汇聚平台 · Vue3 子应用示例</div>
     <p class="vue-sub-desc">
       本页面由 Vue 3 + Vite 构建，同样运行在 Wujie 沙箱中；与 React 子应用技术栈完全独立、互不干扰。
@@ -22,11 +23,12 @@
       <p>点击后切去别的 tab 再回来，数字保留——说明子应用实例未销毁。</p>
       <button class="vue-btn" @click="count++">count = {{ count }}</button>
     </div>
-  </div>
+  </div> -->
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import PipelineOperatorDemo from './pipeline-operator-demo/index.vue'
 
 const wujie = (window as any).$wujie || {}
 const props = wujie.props || {}

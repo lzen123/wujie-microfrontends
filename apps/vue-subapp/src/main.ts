@@ -1,4 +1,6 @@
 import { createApp } from 'vue'
+import VueFluent from '@creatorsn/vfluent3'
+import '@creatorsn/vfluent3/style.css'
 import App from './App.vue'
 
 let instance: ReturnType<typeof createApp> | null = null
@@ -7,6 +9,7 @@ function mount() {
   const el = document.getElementById('app')
   if (!el) return
   instance = createApp(App)
+  instance.use(VueFluent)
   instance.mount(el)
 }
 function unmount() {

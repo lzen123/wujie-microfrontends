@@ -38,7 +38,7 @@
             </div>
         </header>
 
-        <aside v-if="activePanel" class="demo-panel">
+        <aside v-if="activePanel" class="demo-panel" :class="{ 'operator-panel': activePanel === 'operators' }">
             <div class="panel-heading">
                 <h1>{{ activePanel === 'pipelines' ? 'Pipeline' : '算子库' }}</h1>
                 <button type="button" aria-label="关闭面板" @click="activePanel = null">×</button>
