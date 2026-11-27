@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 8002 --strictPort",
+    // "dev": "concurrently -k -n vite,chat \"vite --port 8002 --strictPort\" \"node src/features/pipeline-operator-demo/server/index.js\"",
+
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview --port 8002"
   },
@@ -18,3 +20,5 @@
     "vue-tsc": "^2.0.19"
   }
 }
+
+
