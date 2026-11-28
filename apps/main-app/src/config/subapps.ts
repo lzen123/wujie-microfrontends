@@ -54,9 +54,9 @@ export const subAppConfigs: SubAppConfig[] = [
   },
   {
     name: 'vue-subapp',
-    title: '数据源管理',
+    title: '数据汇聚平台',
     activeWhen: '/subapp/vue',
-    entry: isDev ? '/subapp-vue/' : '/micro/vue-subapp/',
+    entry: isDev ? 'http://localhost:8002/' : '/micro/vue-subapp/',
     alive: true,
     preload: true
   }

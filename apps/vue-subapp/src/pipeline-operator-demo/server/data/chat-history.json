@@ -30,6 +30,54 @@
       {
         "role": "assistant",
         "content": "Hi! I'm ready to help with your wujie-microfrontends workspace.\n\nI can see you've got some uncommitted changes on `main` (vue-subapp files, pnpm configs, and a pipeline-operator demo). What would you like to work on?"
+      },
+      {
+        "role": "user",
+        "content": "hi"
+      },
+      {
+        "role": "user",
+        "content": "hi"
+      },
+      {
+        "role": "user",
+        "content": "hi"
+      },
+      {
+        "role": "user",
+        "content": "hi"
+      },
+      {
+        "role": "assistant",
+        "content": "Hello! I'm here. Just let me know what you'd like to work on whenever you're ready."
+      },
+      {
+        "role": "user",
+        "content": "hha"
+      },
+      {
+        "role": "user",
+        "content": "hi"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi! 🙂"
+      },
+      {
+        "role": "user",
+        "content": "hi"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi! Ready when you are."
+      },
+      {
+        "role": "user",
+        "content": "哈哈"
+      },
+      {
+        "role": "assistant",
+        "content": "哈哈，我在呢 😄 有需要随时说。"
       }
     ]
   }

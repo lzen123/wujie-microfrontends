@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
 export class ChatHistoryStore {
@@ -69,7 +69,15 @@ export class ChatHistoryStore {
 
     save() {
         const temporaryPath = `${this.filePath}.${process.pid}.tmp`
-        writeFileSync(temporaryPath, JSON.stringify(Object.fromEntries(this.records), null, 2), 'utf8')
-        renameSync(temporaryPath, this.filePath)
+        try {
+            writeFileSync(temporaryPath, JSON.stringify(Object.fromEntries(this.records), null, 2), 'utf8')
+            copyFileSync(temporaryPath, this.filePath)
+        } finally {
+            try {
+                unlinkSync(temporaryPath)
+            } catch (error) {
+                if (error.code !== 'ENOENT') throw error
+            }
+        }
     }
 }

@@ -22,5 +22,4 @@ if (!(window as any).__POWERED_BY_WUJIE__) {
 } else {
   ;(window as any).__WUJIE_MOUNT = mount
   ;(window as any).__WUJIE_UNMOUNT = unmount
-  ;(window as any).__WUJIE_MOUNT?.()
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { PassThrough } from 'node:stream'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -19,6 +19,7 @@ test('history is persisted per user and validated on reload', () => {
     firstStore.setSessionId('browser-1', 'claude-session')
     firstStore.appendMessage('browser-1', { role: 'user', content: 'hello' })
     firstStore.appendMessage('browser-1', { role: 'assistant', content: 'hi' })
+    assert.equal(existsSync(`${filePath}.${process.pid}.tmp`), false)
 
     const reloadedStore = new ChatHistoryStore(filePath)
     assert.deepEqual(reloadedStore.get('browser-1'), {
