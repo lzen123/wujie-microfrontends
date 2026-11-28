@@ -96,5 +96,34 @@
         "content": "你好！有什么可以帮你的吗？😊"
       }
     ]
+  },
+  "user_asq4t7mf": {
+    "sessionId": "b9189074-4207-4834-8552-832111d20b50",
+    "messages": [
+      {
+        "role": "user",
+        "content": "hi"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi! I'm here to help. What would you like to work on?\n\nI can see you're in the `wujie-microfrontends` repo, currently on `main`. There's an uncommitted change to `apps/vue-subapp/src/pipeline-operator-demo/server/data/chat-history.json` if that's relevant. Let me know what you need."
+      },
+      {
+        "role": "user",
+        "content": "hi"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi there! 👋 What can I help you with today?"
+      },
+      {
+        "role": "user",
+        "content": "本地未启动claude cli ，"
+      },
+      {
+        "role": "assistant",
+        "content": "你是指什么情况呢?能具体说下吗?\n\n比如:\n- 你想在本地启动 Claude CLI,但遇到报错?\n- 还是你发现某个功能没启动、需要用 CLI 做什么?\n- 或者跟这个 `wujie-microfrontends` 项目相关?\n\n告诉我具体想做什么,我来帮你。"
+      }
+    ]
   }
 }
