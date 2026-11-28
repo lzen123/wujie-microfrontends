@@ -78,6 +78,22 @@
       {
         "role": "assistant",
         "content": "哈哈，我在呢 😄 有需要随时说。"
+      },
+      {
+        "role": "user",
+        "content": "hi"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi there!"
+      },
+      {
+        "role": "user",
+        "content": "你好啊"
+      },
+      {
+        "role": "assistant",
+        "content": "你好！有什么可以帮你的吗？😊"
       }
     ]
   }

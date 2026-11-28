@@ -8,18 +8,43 @@
                     <p class="sub-title zh">管道性能与执行统计 · 静态演示数据</p>
                 </div>
                 <div class="title-actions">
-                    <button class="icon-button" type="button" title="Refresh" @click="renderCharts">
-                        <i class="ms-Icon ms-Icon--Refresh" aria-hidden="true"></i>
+                    <button
+                        class="icon-button"
+                        type="button"
+                        title="Refresh"
+                        aria-label="Refresh charts"
+                        @click="renderCharts"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 7v5h-5M4 17v-5h5" />
+                            <path d="M5.6 9a7 7 0 0 1 11.9-2L20 12M4 12l2.5 5a7 7 0 0 0 11.9-2" />
+                        </svg>
                     </button>
-                    <button class="icon-button" type="button" :title="fullscreenLabel" @click="toggleFullscreen">
-                        <i
-                            class="ms-Icon"
-                            :class="isFullscreen ? 'ms-Icon--BackToWindow' : 'ms-Icon--FullScreen'"
-                            aria-hidden="true"
-                        ></i>
+                    <button
+                        class="icon-button"
+                        type="button"
+                        :title="fullscreenLabel"
+                        :aria-label="fullscreenLabel"
+                        @click="toggleFullscreen"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                v-if="!isFullscreen"
+                                d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"
+                            />
+                            <path
+                                v-else
+                                d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"
+                            />
+                        </svg>
                     </button>
-                    <button class="back-button" type="button" @click="$router.push('/m/analysis')">
-                        Back to Analysis
+                    <button
+                        v-if="hasHostNavigation"
+                        class="back-button"
+                        type="button"
+                        @click="backToHome"
+                    >
+                        返回首页
                     </button>
                 </div>
             </header>
@@ -60,7 +85,10 @@
                 <h2 class="chart-title">Recent Executions</h2>
                 <div class="execution-list">
                     <div v-if="!executions.length" class="empty-state">
-                        <i class="ms-Icon ms-Icon--Info" aria-hidden="true"></i>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 11v5m0-8h.01" />
+                        </svg>
                         <p>No executions yet</p>
                     </div>
                     <div v-for="execution in executions" :key="execution.taskId" class="exec-row">
@@ -163,6 +191,9 @@ export default {
     computed: {
         fullscreenLabel() {
             return this.isFullscreen ? 'Exit full screen' : 'Enter full screen'
+        },
+        hasHostNavigation() {
+            return typeof window.$wujie?.props?.navigate === 'function'
         }
     },
     mounted() {
@@ -191,6 +222,9 @@ export default {
         },
         onFullscreenChange() {
             this.isFullscreen = Boolean(document.fullscreenElement)
+        },
+        backToHome() {
+            window.$wujie?.props?.navigate?.('/')
         },
         renderCharts() {
             this.pieChart?.destroy()
@@ -282,7 +316,9 @@ export default {
 .analysis-display {
     position: absolute;
     inset: 0;
-    overflow: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: #fafafa;
     color: #242424;
 }
@@ -353,7 +389,17 @@ export default {
 
 .icon-button {
     width: clamp(36px, 4vh, 76px);
-    font-size: clamp(15px, 1.5vh, 28px);
+    padding: 0;
+
+    svg {
+        width: clamp(16px, 1.5vh, 28px);
+        height: clamp(16px, 1.5vh, 28px);
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+    }
 }
 
 .back-button {
@@ -399,7 +445,7 @@ export default {
 
 .charts-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(10px, 1.3vw, 32px);
     margin-bottom: clamp(12px, 1.8vh, 36px);
 }
@@ -447,8 +493,14 @@ export default {
     gap: clamp(8px, 1vh, 20px);
     color: rgba(120, 120, 120, 0.58);
 
-    i {
-        font-size: clamp(18px, 2vh, 36px);
+    svg {
+        width: clamp(18px, 2vh, 36px);
+        height: clamp(18px, 2vh, 36px);
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.5;
     }
 
     p {

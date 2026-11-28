@@ -234,7 +234,7 @@ function getStoredAgentKind() {
 // localhost 指的是用户本机，而不是运行后端的机器。
 function buildWsUrl() {
     if (typeof window === 'undefined' || !window.location) {
-        return 'ws://localhost:8000/api/v1/agent/ws'
+        return 'ws://localhost:3101/api/v1/agent/ws'
     }
     const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
     return `${proto}//${window.location.host}/api/v1/agent/ws`
@@ -564,7 +564,7 @@ export default {
                 }
                 this.inputText = text
                 this.addSystemMessage(
-                    '❌ 发送失败：无法连接到后端。请确认后端已启动（默认 http://localhost:8000），然后重试。'
+                    '❌ 发送失败：无法连接到后端。请确认后端已启动（默认 http://localhost:3101），然后重试。'
                 )
             }, 15000)
         },

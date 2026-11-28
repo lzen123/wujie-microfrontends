@@ -8,6 +8,7 @@
     "dev:main": "pnpm --filter main-app run dev",
     "dev:react": "pnpm --filter react-subapp run dev",
     "dev:vue": "pnpm --filter vue-subapp run dev",
+    "dev:dashboard": "pnpm --filter dashboard-subapp run dev",
     "build": "pnpm -r --filter \"./apps/*\" run build",
     "preview": "pnpm -r --parallel --filter \"./apps/*\" run preview"
   },

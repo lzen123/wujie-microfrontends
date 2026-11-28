@@ -50,6 +50,16 @@ button { cursor: pointer; border: none; background: transparent; font-family: in
   overflow: auto;
   /* padding: 16px; */
 }
+.app-content-main--dashboard {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+}
+.app-content-main--dashboard > .subapp-container {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
 
 /* Header */
 .app-header {

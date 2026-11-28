@@ -41,6 +41,14 @@ export default function MainLayout() {
     })
   }, [activeTab, navigate])
 
+  const handleSubappNavigation = useCallback((path: string) => {
+    if (path === '/') {
+      setActiveTab('home')
+      setActiveSubNav('')
+    }
+    navigate(path)
+  }, [navigate])
+
   const handleMenuChange = useCallback((key: string) => {
     const menu = menuConfig.find((m) => m.key === key)
     if (!menu) return
@@ -107,9 +115,16 @@ export default function MainLayout() {
               }}
             />
           )}
-          <div className="app-content-main">
+          <div
+            className={`app-content-main${currentSubapp === 'dashboard-subapp' ? ' app-content-main--dashboard' : ''}`}
+          >
             {activeTab === 'home' ? <Home /> : null}
-            {currentSubapp ? <MicroView subappName={currentSubapp} /> : null}
+            {currentSubapp ? (
+              <MicroView
+                subappName={currentSubapp}
+                onNavChange={handleSubappNavigation}
+              />
+            ) : null}
           </div>
         </div>
       </div>

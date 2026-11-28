@@ -1,6 +1,6 @@
 # AllData 数据中台 · Wujie 微前端示例工程
 
-一个基于 **Vite + React 18 基座 + Wujie 无界引擎** 的微前端骨架，演示如何把图片中这种「顶部状态条 + 左侧菜单 + 顶部 Tab 页签 + 内容区二级导航」的后台布局落地为多技术栈子应用架构，并配套一个 React 18 子应用、一个 Vue 3 子应用作为示例。
+一个基于 **Vite + React 18 基座 + Wujie 无界引擎** 的微前端骨架，演示如何把图片中这种「顶部状态条 + 左侧菜单 + 顶部 Tab 页签 + 内容区二级导航」的后台布局落地为多技术栈子应用架构，并配套 React、Vue 子应用和独立的数据大屏子应用作为示例。
 
 ---
 
@@ -22,7 +22,7 @@ wujie-microfrontends/
     │       ├── layouts/MainLayout.tsx
     │       └── components/
     │           ├── Header.tsx  # 顶部状态条
-    │           ├── Sider.tsx   # 左侧菜单（仅前三项）
+    │           ├── Sider.tsx  # 左侧菜单
     │           ├── TabsBar.tsx # 顶部 Tab 页签
     │           ├── SubNav.tsx  # 内容区二级导航
     │           └── MicroView.tsx   # WujieReact 容器
@@ -30,7 +30,12 @@ wujie-microfrontends/
     │   └── src/
     │       ├── main.tsx        # 同时兼容「独立运行」与「Wujie 运行」两种入口
     │       └── App.tsx
-    └── vue-subapp/             # Vue 3 子应用，端口 8002
+    ├── vue-subapp/             # Vue 3 子应用，端口 8002
+    │   └── src/
+    │       ├── main.ts
+    │       └── App.vue
+    └── dashboard-subapp/       # Vue 3 数据大屏子应用，端口 8003
+        ├── analysis/index.vue
         └── src/
             ├── main.ts
             └── App.vue
@@ -46,12 +51,13 @@ wujie-microfrontends/
 # 1. 安装依赖（monorepo 根目录执行一次即可）
 pnpm install
 
-# 2. 同时启动基座 + 两个子应用
+# 2. 同时启动基座 + 所有子应用
 pnpm dev
 # 或者分别启动
 pnpm dev:main     # http://localhost:8000
 pnpm dev:react    # http://localhost:8001
 pnpm dev:vue      # http://localhost:8002
+pnpm dev:dashboard # http://localhost:8003
 
 # 3. 构建
 pnpm build
@@ -61,6 +67,7 @@ pnpm build
 - 点击左侧「首页」：基座原生页面；
 - 点击「数据源平台」：通过 Wujie 动态加载 React 子应用；
 - 点击「数据汇聚平台」：通过 Wujie 动态加载 Vue3 子应用；
+- 点击「数据大屏」：通过 Wujie 动态加载独立 Vue 3 数据大屏；
 - 打开的菜单会出现在顶部 Tab 栏，Tab 可关闭；
 - Tab 下方是二级导航条（静态示例，可按需替换为子应用自报）。
 

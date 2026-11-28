@@ -17,6 +17,15 @@ export default defineConfig({
     host: '0.0.0.0',
     // 开发环境代理子应用资源，避免跨域
     proxy: {
+      '/api/v1/agent/ws': {
+        target: 'http://127.0.0.1:3101',
+        changeOrigin: true,
+        ws: true
+      },
+      '/api/v1/agent': {
+        target: 'http://127.0.0.1:3101',
+        changeOrigin: true
+      },
       '/subapp-react': {
         target: 'http://localhost:8001',
         changeOrigin: true,

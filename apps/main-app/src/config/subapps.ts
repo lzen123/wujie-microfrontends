@@ -18,11 +18,12 @@ export interface SubAppConfig {
 
 const isDev = import.meta.env.DEV
 
-// 左侧菜单前三项对应配置：首页是基座页面，其余挂载到对应子应用
+// 左侧菜单项：首页是基座页面，其余挂载到对应子应用
 export const menuConfig = [
   { key: 'home',     title: '首页',         icon: '🏠', micro: null },
-  { key: 'datasource', title: '数据源平台', icon: '🗄️', micro: 'react-subapp' as const },
-  { key: 'agg',      title: '数据汇聚平台', icon: '🔗', micro: 'vue-subapp'  as const }
+  { key: 'agg',      title: '数据治理平台', icon: '🔗', micro: 'vue-subapp'  as const },
+  { key: 'dashboard', title: '数据大屏', icon: '📈', micro: 'dashboard-subapp' as const },
+  { key: 'datasource', title: '数据源平台', icon: '🗄️', micro: 'react-subapp' as const }
 ]
 
 // 每个子应用自身的二级导航示例（可由子应用自己上报，这里先静态定义用于骨架展示）
@@ -54,9 +55,17 @@ export const subAppConfigs: SubAppConfig[] = [
   },
   {
     name: 'vue-subapp',
-    title: '数据汇聚平台',
+    title: '数据治理平台',
     activeWhen: '/subapp/vue',
     entry: isDev ? 'http://localhost:8002/' : '/micro/vue-subapp/',
+    alive: true,
+    preload: true
+  },
+  {
+    name: 'dashboard-subapp',
+    title: '数据大屏',
+    activeWhen: '/subapp/dashboard',
+    entry: isDev ? 'http://localhost:8003/' : '/micro/dashboard-subapp/',
     alive: true,
     preload: true
   }
